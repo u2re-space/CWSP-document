@@ -229,12 +229,14 @@ const createMarkdownSpaConfig = async (mode) => {
 
 const CAPACITOR_SKU_VIEWS = {
     document: ["minimal", "viewer", "editor", "print", "settings", "history"],
-    explorer: ["minimal", "explorer", "settings", "history"]
+    explorer: ["minimal", "explorer", "settings", "history"],
+    calendar: ["minimal", "calendar", "settings", "history"]
 };
 
 const CAPACITOR_SKU_DEFAULT_VIEW = {
     document: "viewer",
-    explorer: "explorer"
+    explorer: "explorer",
+    calendar: "calendar"
 };
 
 /**
@@ -294,7 +296,7 @@ export const createCapacitorSkuConfig = async (sku = "document") => {
         throw new Error("[CWSP-document] Process SKU is apps/CWSP-process — do not emit it from document vite.");
     }
     const workspaceRoot = resolve(__dirname, "../..");
-    const siblingName = sku === "explorer" ? "CWSP-explorer" : null;
+    const siblingName = sku === "explorer" ? "CWSP-explorer" : sku === "calendar" ? "CWSP-calendar" : null;
     const siblingLink = siblingName ? resolve(__dirname, `../${siblingName}`) : null;
     const siblingRoot = siblingLink && existsSync(siblingLink) ? realpathSync(siblingLink) : siblingLink;
     const appRoot = siblingRoot || __dirname;
@@ -398,6 +400,9 @@ export default async ({ mode } = {}) => {
     }
     if (mode === "capacitor-explorer") {
         return createCapacitorSkuConfig("explorer");
+    }
+    if (mode === "capacitor-calendar") {
+        return createCapacitorSkuConfig("calendar");
     }
     if (mode === "capacitor-process") {
         throw new Error(
