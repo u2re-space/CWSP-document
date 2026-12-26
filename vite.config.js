@@ -28,7 +28,7 @@ const baseConfig = await importConfig(
     __dirname
 );
 
-const ALL_VIEW_IDS = ["viewer", "editor", "workcenter", "explorer", "settings", "history", "home", "print", "airpad", "network"];
+const ALL_VIEW_IDS = ["viewer", "editor", "workcenter", "explorer", "settings", "history", "home", "print", "airpad", "network", "calendar"];
 /** Document PWA: print/read/edit only. Explorer + Work Center live on sibling hosts. */
 const DOCUMENT_VIEWS = ["viewer", "editor", "print", "settings", "history"];
 const DEFAULT_VIEWS_BY_MODE = {

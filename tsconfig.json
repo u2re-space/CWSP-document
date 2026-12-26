@@ -340,6 +340,9 @@
             "views/network": [
                 "../../modules/views/network-view/src"
             ],
+            "views/calendar": [
+                "../../modules/views/calendar-view/src"
+            ],
             "views/editor": [
                 "../../modules/views/editor-view/src"
             ],
@@ -363,6 +366,9 @@
             ],
             "views/network/*": [
                 "../../modules/views/network-view/src/*"
+            ],
+            "views/calendar/*": [
+                "../../modules/views/calendar-view/src/*"
             ],
             "views/editor/*": [
                 "../../modules/views/editor-view/src/*"
