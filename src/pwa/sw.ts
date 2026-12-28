@@ -1439,6 +1439,19 @@ if (isViteDevServiceWorker) {
         if (method !== "GET" || url.startsWith("blob:") || url.startsWith("data:")) {
             return fetch(request);
         }
+        /* WHY: viewer fetches markdown with cache:no-store; SWR ignored it and replayed old docs. */
+        const requestCache = String(request?.cache || "").toLowerCase();
+        let pathname = "";
+        try { pathname = new URL(url).pathname.toLowerCase(); } catch { /* opaque URL */ }
+        const isDocumentText = /\.(?:md|markdown|mdown|mdx|mkd|mkdn|mdtxt|mdtext|txt)$/i.test(pathname);
+        if (
+            requestCache === "no-store" ||
+            requestCache === "no-cache" ||
+            requestCache === "reload" ||
+            isDocumentText
+        ) {
+            return fetch(request, { cache: "no-store" });
+        }
         return defaultGet.handle(args);
     });
 }
