@@ -2139,7 +2139,6 @@ self.addEventListener?.('activate', (e: any) => {
     console.log('[SW] Activating service worker...');
     e?.waitUntil?.(
         Promise.all([
-            (self as any).clients?.claim?.(),
             // WHY: Workbox default/SWR routes do not consume `preloadResponse` → Chrome cancels it.
             (self as any).registration?.navigationPreload?.disable?.() ?? Promise.resolve(),
             dropRuntimeAssetCaches(),
