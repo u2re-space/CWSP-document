@@ -111,12 +111,28 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="*/*" />
             </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="u2eo.ru" android:pathPrefix="/apps/document" />
+                <data android:scheme="https" android:host="www.u2eo.ru" android:pathPrefix="/apps/document" />
+                <data android:scheme="https" android:host="u2eo.ru" android:pathPrefix="/apps/viewer" />
+                <data android:scheme="https" android:host="www.u2eo.ru" android:pathPrefix="/apps/viewer" />
+                <data android:scheme="https" android:host="u2eo.ru" android:pathPrefix="/apps/markdown" />
+                <data android:scheme="https" android:host="www.u2eo.ru" android:pathPrefix="/apps/markdown" />
+                <data android:scheme="https" android:host="u2eo.ru" android:pathPrefix="/apps/editor" />
+                <data android:scheme="https" android:host="www.u2eo.ru" android:pathPrefix="/apps/editor" />
+                <data android:scheme="https" android:host="u2eo.ru" android:pathPrefix="/apps/print" />
+                <data android:scheme="https" android:host="www.u2eo.ru" android:pathPrefix="/apps/print" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="space.u2re.document" />
                 <data android:scheme="cwsp-doc" />
+                <data android:scheme="web+cwspdoc" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.PROCESS_TEXT" />
